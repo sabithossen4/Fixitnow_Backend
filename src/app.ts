@@ -1,9 +1,6 @@
-import express, {
-  Application,
-  Request,
-  Response,
-} from "express";
+import express, { Application, Request, Response } from "express";
 
+import { handleError } from "./app/http";
 import cors from "cors";
 import helmet from "helmet";
 import router from "./app/routes";
@@ -42,10 +39,11 @@ app.use((req: Request, res: Response) => {
     success: false,
     message: "Route not found",
     errorDetails: {
-      path: req.originalUrl,
+      path: req.path,
       method: req.method,
     },
   });
 });
 
+app.use(handleError);
 export default app;
