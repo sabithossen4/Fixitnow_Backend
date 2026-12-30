@@ -1,9 +1,15 @@
 import { ErrorRequestHandler, Response } from "express";
 import { z } from "zod";
 export { z };
+// PostgreSQL text fields cannot store zero bytes, including in search filters.
+const textInput = z
+  .string()
+  .trim()
+  .min(1)
+  .refine((value) => !value.includes("\0"), "Null characters are not allowed");
 export const id = z.uuid(),
-  name = z.string().trim().min(1).max(120),
-  description = z.string().trim().min(1).max(2000);
+  name = textInput.max(120),
+  description = textInput.max(2000);
 export class Problem extends Error {
   constructor(
     public status: number,
