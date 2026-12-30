@@ -27,7 +27,7 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: ADMIN_EMAIL
-        value: evaluator@fixitnow.example
+        value: sabithossen.dev@gmail.com
       - key: ADMIN_PASSWORD
         sync: false
       - key: STRIPE_SECRET_KEY

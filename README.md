@@ -34,7 +34,7 @@ Use `npm run dev` for source watching. The migration script runs `prisma migrate
 | PORT | HTTP port, defaults to 5000 |
 | DATABASE_URL | Private PostgreSQL connection URL with encoded credentials |
 | JWT_SECRET | Random signing secret of at least 32 characters |
-| ADMIN_EMAIL | Dedicated evaluator account address |
+| ADMIN_EMAIL | Evaluator login `sabithossen.dev@gmail.com` (password supplied privately) |
 | ADMIN_PASSWORD | Unique 16–64 character password for the seed |
 | STRIPE_SECRET_KEY | Stripe sandbox secret starting with sk_test_. Required for payments |
 
@@ -102,4 +102,4 @@ With the server running, use `npm test` and `node tests/postman.mjs` on a dedica
 
 The [Render blueprint](render.yaml) describes a free web service and a private free PostgreSQL database. Review availability and expiration before launch. Connect the complete main branch, enter a dedicated ADMIN_PASSWORD and Stripe test secret in Render, and confirm the resource summary is free. Render generates JWT_SECRET and supplies the internal database URL. The build generates Prisma Client and compiles TypeScript. Startup applies migrations and runs the idempotent seed. Verify `/api/v1/health`, admin login, all role flows and test payments before sharing the live URL.
 
-The local Stripe sandbox suite verified both a declined card and a successful card, repeat verification, payment history, cancellation and a completed review. Tests use sandbox funds only. The dependency audit still reports four high findings. The submission package also needs the evaluator credentials through a private channel and a separate 3–5 minute walkthrough video.
+The local and deployed Stripe sandbox suites verified both a declined card and a successful card, repeat verification, payment history, cancellation and a completed review. Tests use sandbox funds only. The dependency audit still reports four high findings. The submission package also needs the evaluator credentials through a private channel and a separate 3–5 minute walkthrough video.
