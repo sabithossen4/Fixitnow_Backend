@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "generate": "prisma generate --config prisma7.config.ts",
     "migrate": "prisma migrate deploy --config prisma7.config.ts",
-    "seed": "tsx src/seed.ts"
+    "seed": "tsx src/seed.ts",
+    "test": "node tests/api.mjs"
   },
   "keywords": [],
   "author": "",
