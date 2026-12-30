@@ -9,7 +9,8 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "generate": "prisma generate --config prisma7.config.ts",
-    "migrate": "prisma migrate deploy --config prisma7.config.ts"
+    "migrate": "prisma migrate deploy --config prisma7.config.ts",
+    "seed": "tsx src/seed.ts"
   },
   "keywords": [],
   "author": "",
