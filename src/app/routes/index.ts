@@ -16,3 +16,5 @@ router.get("/health", (req, res) => {
 export default router;
 import authRouter from "../modules/auth";
 router.use(authRouter);
+import adminRouter from "../modules/admin";
+router.use(adminRouter);
