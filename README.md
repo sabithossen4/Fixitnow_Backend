@@ -2,9 +2,11 @@
 
 FixItNow is a REST API for booking home services. Customers choose a technician and a time slot, technicians manage availability and jobs, and administrators moderate users and service categories.
 
+[Live backend](https://fixitnow-backend-35hi.onrender.com) · [Database health](https://fixitnow-backend-35hi.onrender.com/api/v1/health) · [Render environment](postman/Render.postman_environment.json)
+
 [Repository](https://github.com/sabithossen4/Fixitnow_Backend) · [Postman collection](postman/FixItNow.postman_collection.json) · [Local environment](postman/Local.postman_environment.json) · [Verification checklist](tests/README.md)
 
-**Base URLs**  Use `http://localhost:5000/api/v1` locally. On Render append `/api/v1` to the public service URL. Check `GET /api/v1/health` before using a new deployment.
+**Base URLs**  Use `http://localhost:5000/api/v1` locally. The deployed API uses `https://fixitnow-backend-35hi.onrender.com/api/v1`. Check `GET /api/v1/health` before using a new deployment.
 
 ## Run locally
 
@@ -40,7 +42,7 @@ Share evaluator credentials privately. Never publish a populated environment, JW
 
 ## API guide
 
-Import both JSON files from `postman/`. Select **FixItNow local**, set the three private passwords and unique registration emails, and check the base URL. Login requests save separate two-hour bearer tokens. Requests capture resource IDs automatically. Use new email addresses when repeating registration. The slot request generates a future UTC range.
+Import the collection and either environment from `postman/`. Select **FixItNow local** or **FixItNow Render**, set the three private passwords and unique registration emails, and check the base URL. Login requests save separate two-hour bearer tokens. Requests capture resource IDs automatically. Use new email addresses when repeating registration. The slot request generates a future UTC range.
 
 Run folders 01–06 in order. Complete payment in folder 07 before starting folder 08. Folder 09 contains alternative actions for independent scenarios. Decline a fresh request, or cancel a booking before work starts. The collection includes illustrative response excerpts.
 
@@ -67,7 +69,7 @@ Registration accepts CUSTOMER or TECHNICIAN. The server checks the current role 
 GET /api/v1/services?location=Dhaka&type=Plumbing&minPrice=100&maxPrice=900&rating=0
 ```
 
-Errors use HTTP 400 for invalid input, 401 for missing or invalid credentials, 403 for access restrictions, 404 for missing resources, 409 for conflicts and 5xx for server or gateway failures.
+Errors use HTTP 400 for invalid input, 401 for missing or invalid credentials, 403 for access restrictions, 404 for missing resources, 409 for conflicts, 413 for large request bodies, 415 for unsupported encodings and 5xx for server or gateway failures.
 
 ```json
 {"success":false,"message":"Invalid booking transition","errorDetails":{}}

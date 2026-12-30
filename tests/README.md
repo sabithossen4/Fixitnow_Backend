@@ -13,9 +13,9 @@ Run against an isolated assignment database. Tests add records and never reset t
 | Genuine decline, success and repeated verification | api.mjs uses the Stripe SDK only when a test key is configured | Passed with Stripe test methods |
 | Work completion and rating | Reject premature and invalid reviews. Complete a paid job and reject a duplicate review after successful Stripe verification | Passed including completed jobs and duplicate rejection |
 | API documentation | postman.mjs parses all saved response examples and replays folders 01–06 against localhost | 30 requests passed |
-| Deployment | Check hosted health, authentication, role flows and sandbox payment | Pending |
+| Deployment | Both migrations, seed, and a database-backed health check on Render | Initial deployment passed. Re-run the HTTP suite on each release |
 
-The expanded local sandbox run passed 114 HTTP checks. Run `node tests/reviews.cjs` after building to test historical completed-job fixtures, review ownership, fractional and invalid ratings, aggregate filtering and duplicate handling in a transaction that rolls back. It never inserts payment records.
+The expanded local sandbox run passed 121 HTTP checks, including concurrent cancellation and invalid search input. Run `node tests/reviews.cjs` after building to test historical completed-job fixtures, review ownership, fractional and invalid ratings, aggregate filtering and duplicate handling in a transaction that rolls back. It never inserts payment records.
 
 Run `npm test` with the API already listening. The default is localhost. For an authorized isolated deployment, set TEST_URL to its trusted HTTPS origin and supply that environment's own test credentials. The HTTP suite uses real requests and unique accounts. Without a Stripe sandbox key, it expects HTTP 503 on an accepted booking and reports the skipped scenarios.
 

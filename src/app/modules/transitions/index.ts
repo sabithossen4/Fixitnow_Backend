@@ -28,10 +28,11 @@ api.patch("/technician/bookings/:id", guard("TECHNICIAN"), async (req, res) => {
         409,
         "Invalid booking transition",
       );
-      const updated = await tx.booking.update({
+      const [updated] = await tx.booking.updateManyAndReturn({
         where: { id: booking.id, status: booking.status },
         data: { status },
       });
+      check(updated, 409, "Booking status changed");
       if (status === "DECLINED")
         await tx.availabilitySlot.update({
           where: { id: booking.availabilitySlotId },
@@ -43,6 +44,7 @@ api.patch("/technician/bookings/:id", guard("TECHNICIAN"), async (req, res) => {
 });
 api.patch("/bookings/:id/cancel", guard("CUSTOMER"), async (req, res) => {
   const bookingId = id.parse(req.params.id);
+  z.strictObject({}).parse(req.body ?? {});
   ok(
     res,
     await db.$transaction(
@@ -55,10 +57,11 @@ api.patch("/bookings/:id/cancel", guard("CUSTOMER"), async (req, res) => {
           409,
           "Cannot cancel this booking",
         );
-        const updated = await tx.booking.update({
+        const [updated] = await tx.booking.updateManyAndReturn({
           where: { id: booking.id, status: booking.status },
           data: { status: "CANCELLED" },
         });
+        check(updated, 409, "Booking status changed");
         const pending = await tx.payment.findFirst({
           where: { bookingId, status: { not: "COMPLETED" } },
         });

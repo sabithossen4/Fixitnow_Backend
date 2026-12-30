@@ -15,19 +15,26 @@ function rated<T extends { reviews: { rating: number }[] }>(tech: T) {
       (tech.reviews.length || 1),
   };
 }
+const numericFilter = z
+  .string()
+  .trim()
+  .regex(/^\d+(?:\.\d+)?$/, "Expected a decimal number")
+  .transform(Number);
 const active = { isActive: true, category: { isActive: true } };
 const contains = (v?: string) =>
   v ? { contains: v, mode: "insensitive" as const } : undefined;
 for (const resource of ["services", "technicians"]) {
   api.get("/" + resource, async (req, res) => {
-    const price = z.coerce.number().nonnegative().max(9999999999).optional();
+    const price = numericFilter
+      .pipe(z.number().nonnegative().max(9999999999))
+      .optional();
     const { type, location, minPrice, maxPrice, rating, q } = z
       .strictObject({
         type: name.optional(),
         location: name.optional(),
         minPrice: price,
         maxPrice: price,
-        rating: z.coerce.number().min(0).max(5).default(0),
+        rating: numericFilter.pipe(z.number().min(0).max(5)).default(0),
         q: name.optional(),
       })
       .parse(req.query);

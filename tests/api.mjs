@@ -37,6 +37,21 @@ const patch = (p, t, b, n) => call("PATCH", p, t, b, n);
 const put = (p, t, b, n) => call("PUT", p, t, b, n);
 await get("/");
 await get("health");
+const malformed = await fetch(prefix + "/auth/login", {
+  method: "POST",
+  headers: { "Content-Type": "application/json; charset=iso-8859-1" },
+  body: "{}",
+});
+assert.equal(malformed.status, 415);
+assert.ok((await malformed.json()).errorDetails);
+count++;
+for (const query of [
+  "rating=",
+  "minPrice=0xff",
+  "maxPrice=1e2",
+  "rating=3&rating=4",
+])
+  await get("services?" + query, null, 400);
 await get("missing", null, 404);
 await get("auth/me", "invalid", 401);
 await post("auth/register", null, {}, 400);
@@ -168,7 +183,20 @@ const transition = (b, status, n) =>
 const cancel = (b, n) => patch("bookings/" + b.id + "/cancel", c, {}, n);
 await transition(first, "COMPLETED", 409);
 await transition(first, "DECLINED");
-await cancel(await book());
+const racing = await book();
+await patch("bookings/" + racing.id + "/cancel", c, { status: "PAID" }, 400);
+const cancellations = await Promise.all(
+  [1, 2].map(() =>
+    fetch(prefix + "/bookings/" + racing.id + "/cancel", {
+      method: "PATCH",
+      headers: { Authorization: "Bearer " + c },
+    }),
+  ),
+);
+assert.deepEqual(cancellations.map((r) => r.status).sort(), [200, 409]);
+for (const result of cancellations)
+  assert.equal((await result.json()).success, result.ok);
+count += 2;
 const accepted = await book();
 await transition(accepted, "ACCEPTED");
 await cancel(accepted);
