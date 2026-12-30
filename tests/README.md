@@ -10,10 +10,12 @@ Run against an isolated assignment database. Tests add records and never reset t
 | Scheduling and booking | Two simultaneous booking attempts, invalid ownership, overlapping slots and past times | Passed |
 | Booking state | Request, decline, rebook, accept, cancel and reject early progression | Passed |
 | Stripe | Missing credentials, invalid confirmations and unacceptable bookings | Passed negative paths |
-| Genuine decline, success and repeated verification | api.mjs uses the Stripe SDK only when a test key is configured | Pending sandbox |
-| Work completion and rating | Reject premature and invalid reviews. Complete a paid job and reject a duplicate review after successful Stripe verification | Positive cases pending sandbox |
+| Genuine decline, success and repeated verification | api.mjs uses the Stripe SDK only when a test key is configured | Passed with Stripe test methods |
+| Work completion and rating | Reject premature and invalid reviews. Complete a paid job and reject a duplicate review after successful Stripe verification | Passed including completed jobs and duplicate rejection |
 | API documentation | postman.mjs parses all saved response examples and replays folders 01–06 against localhost | 30 requests passed |
 | Deployment | Check hosted health, authentication, role flows and sandbox payment | Pending |
+
+The expanded local sandbox run passed 114 HTTP checks. Run `node tests/reviews.cjs` after building to test historical completed-job fixtures, review ownership, fractional and invalid ratings, aggregate filtering and duplicate handling in a transaction that rolls back. It never inserts payment records.
 
 Run `npm test` with the API already listening. The default is localhost. For an authorized isolated deployment, set TEST_URL to its trusted HTTPS origin and supply that environment's own test credentials. The HTTP suite uses real requests and unique accounts. Without a Stripe sandbox key, it expects HTTP 503 on an accepted booking and reports the skipped scenarios.
 

@@ -4,7 +4,7 @@ FixItNow is a REST API for booking home services. Customers choose a technician 
 
 [Repository](https://github.com/sabithossen4/Fixitnow_Backend) · [Postman collection](postman/FixItNow.postman_collection.json) · [Local environment](postman/Local.postman_environment.json) · [Verification checklist](tests/README.md)
 
-**Deployment status**  No verified public URL yet. The local API runs at `http://localhost:5000/api/v1`.
+**Base URLs**  Use `http://localhost:5000/api/v1` locally. On Render append `/api/v1` to the public service URL. Check `GET /api/v1/health` before using a new deployment.
 
 ## Run locally
 
@@ -96,8 +96,8 @@ This is a client-triggered verification flow. Check payment status after confirm
 
 ## Testing and deployment
 
-With the server running, use `npm test` and `node tests/postman.mjs` on a dedicated test instance. They create persistent test data. See the [test matrix](tests/README.md) for coverage and exclusions.
+With the server running, use `npm test` and `node tests/postman.mjs` on a dedicated test instance. They create persistent test data. After a production build, `node tests/reviews.cjs` runs a local transaction-scoped review and rating test that rolls back its fixtures. See the [test matrix](tests/README.md) for coverage and exclusions.
 
 The [Render blueprint](render.yaml) describes a free web service and a private free PostgreSQL database. Review availability and expiration before launch. Connect the complete main branch, enter a dedicated ADMIN_PASSWORD and Stripe test secret in Render, and confirm the resource summary is free. Render generates JWT_SECRET and supplies the internal database URL. The build generates Prisma Client and compiles TypeScript. Startup applies migrations and runs the idempotent seed. Verify `/api/v1/health`, admin login, all role flows and test payments before sharing the live URL.
 
-The release still requires dependency audit remediation, genuine sandbox verification and live testing. The submission package also needs the evaluator credentials through a private channel and a separate 3–5 minute walkthrough video.
+The local Stripe sandbox suite verified both a declined card and a successful card, repeat verification, payment history, cancellation and a completed review. Tests use sandbox funds only. The dependency audit still reports four high findings. The submission package also needs the evaluator credentials through a private channel and a separate 3–5 minute walkthrough video.
