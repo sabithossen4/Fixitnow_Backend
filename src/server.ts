@@ -1,21 +1,19 @@
 import app from "./app";
 import config from "./app/config";
-
-const server = app.listen(config.port, () => {
-  console.log(
-    `FixItNow server is running on port ${config.port}`
+import { db } from "./app/db";
+async function start() {
+  await db.$connect();
+  const server = app.listen(config.port, () =>
+    console.log("FixItNow listening on", config.port),
   );
-
-  console.log(
-    `Environment: ${config.nodeEnv}`
-  );
-
-  console.log(
-    `API URL: http://localhost:${config.port}/api/v1`
-  );
-});
-
-server.on("error", (error) => {
-  console.error("Server failed to start:", error);
+  server.on("error", () => {
+    console.error("Server startup failed");
+    process.exit(1);
+  });
+  for (const signal of ["SIGTERM", "SIGINT"])
+    process.once(signal, () => server.close(() => void db.$disconnect()));
+}
+start().catch(() => {
+  console.error("Database startup failed");
   process.exit(1);
 });
