@@ -46,6 +46,9 @@ export const handleError: ErrorRequestHandler = (err, req, res, next) => {
   ) {
     status = 409;
     message = "Record conflict";
+  } else if (err.status === 415) {
+    status = 415;
+    message = "Unsupported request encoding";
   } else if (err.status === 413) {
     status = 413;
     message = "Payload too large";
